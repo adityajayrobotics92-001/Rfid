@@ -1,0 +1,419 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #030504;
+  background-image:
+    radial-gradient(ellipse 70% 48% at 12% 0%, rgba(0, 230, 118, 0.15), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 52% 18%, rgba(255, 77, 157, 0.13), transparent 65%),
+    radial-gradient(ellipse 68% 48% at 90% 10%, rgba(255, 107, 26, 0.16), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 45% 88%, rgba(255, 77, 157, 0.09), transparent 70%),
+    linear-gradient(165deg, #030504 0%, #070b08 45%, #0e0804 100%);
+  background-attachment: fixed;
+  color: #f4f4f5;
+  letter-spacing: 0.01em;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes gridDrift {
+  0% {
+    background-position: 0 0, 0 0, 0 0;
+  }
+  100% {
+    background-position: 36px 36px, 36px 36px, 0 0;
+  }
+}
+
+@keyframes packetFlow {
+  0% {
+    stroke-dashoffset: 32;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes rfRipple {
+  0% {
+    transform: scale(0.84);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.72);
+    opacity: 0;
+  }
+}
+
+@keyframes ambientFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(28px, -22px, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-18px, 16px, 0) scale(0.96);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 2px, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes floatMedium {
+  0%, 100% {
+    transform: translate3d(0, 4px, 0) rotate(-0.8deg);
+  }
+  50% {
+    transform: translate3d(0, -11px, 0) rotate(1.4deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translate3d(0, -10px, 0) rotate(1.2deg);
+  }
+  50% {
+    transform: translate3d(0, 7px, 0) rotate(-1.2deg);
+  }
+}
+
+@keyframes floatRotate3D {
+  0% {
+    transform: translate3d(0, 0px, 0) rotateX(4deg) rotateY(-10deg) rotateZ(-2.5deg);
+  }
+  25% {
+    transform: translate3d(0, -13px, 14px) rotateX(9deg) rotateY(4deg) rotateZ(1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotateX(-5deg) rotateY(12deg) rotateZ(3.2deg);
+  }
+  75% {
+    transform: translate3d(0, 10px, 10px) rotateX(-8deg) rotateY(-4deg) rotateZ(-1.2deg);
+  }
+  100% {
+    transform: translate3d(0, 0px, 0) rotateX(4deg) rotateY(-10deg) rotateZ(-2.5deg);
+  }
+}
+
+@keyframes floatRotateA {
+  0%, 100% {
+    transform: translate3d(0, 4px, 0) rotateZ(-2.2deg) rotateY(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 8px) rotateZ(2.6deg) rotateY(5deg);
+  }
+}
+
+@keyframes floatRotateB {
+  0%, 100% {
+    transform: translate3d(0, -11px, 6px) rotateZ(2.4deg) rotateY(4deg);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0) rotateZ(-2.4deg) rotateY(-5deg);
+  }
+}
+
+@keyframes orbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+@keyframes glassSheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  38% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gradientSweep {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Subtle engineering drafting grid over translucent frosted glass */
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 230, 118, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 77, 157, 0.05) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(0, 230, 118, 0.10) 0%, rgba(255, 77, 157, 0.07) 48%, rgba(255, 107, 26, 0.11) 100%);
+  background-size: 36px 36px, 36px 36px, 100% 100%;
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(255, 77, 157, 0.12),
+    0 24px 60px -18px rgba(0, 0, 0, 0.78);
+  animation: gridDrift 26s linear infinite;
+}
+
+/* Frosted glass structural card surface with green/pink/orange atmospheric refraction */
+.black-gradient-card {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 28, 21, 0.56) 0%,
+    rgba(19, 10, 16, 0.50) 52%,
+    rgba(28, 15, 8, 0.54) 100%
+  );
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 18px 42px -14px rgba(0, 0, 0, 0.72);
+}
+
+/* Elevated luminous glass component surface */
+.glass-surface {
+  background: linear-gradient(
+    135deg,
+    rgba(20, 36, 27, 0.58) 0%,
+    rgba(24, 12, 20, 0.52) 52%,
+    rgba(34, 18, 10, 0.56) 100%
+  );
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 77, 157, 0.12),
+    0 20px 50px -15px rgba(0, 0, 0, 0.76);
+}
+
+/* Automatic + hover diagonal specular light reflection across glass cards */
+.glass-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-sheen::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    115deg,
+    transparent 10%,
+    rgba(255, 255, 255, 0.09) 48%,
+    rgba(0, 230, 118, 0.08) 55%,
+    transparent 85%
+  );
+  transform: translateX(-160%) skewX(-22deg);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-sheen:hover::after {
+  transform: translateX(260%) skewX(-22deg);
+}
+
+.glass-sheen-auto {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-sheen-auto::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    115deg,
+    transparent 10%,
+    rgba(255, 255, 255, 0.08) 48%,
+    rgba(255, 107, 26, 0.07) 56%,
+    transparent 88%
+  );
+  animation: glassSheenSweep 9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.perspective-stage {
+  perspective: 950px;
+}
+
+.animate-gradient-text {
+  background-size: 200% 200%;
+  animation: gradientSweep 6s ease infinite;
+}
+
+.animate-packet-flow {
+  stroke-dasharray: 8 8;
+  animation: packetFlow 1.05s linear infinite;
+}
+
+.animate-rf-ripple {
+  animation: rfRipple 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-ambient-float {
+  animation: ambientFloat 14s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.animate-float-medium {
+  animation: floatMedium 4.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 4.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.animate-float-rotate-3d {
+  transform-style: preserve-3d;
+  animation: floatRotate3D 7.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.animate-float-rotate-a {
+  transform-style: preserve-3d;
+  animation: floatRotateA 4.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.animate-float-rotate-b {
+  transform-style: preserve-3d;
+  animation: floatRotateB 5.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.animate-orbit-spin {
+  animation: orbitSpin 16s linear infinite;
+  will-change: transform;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpinReverse 12s linear infinite;
+  will-change: transform;
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 2.8s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #040605;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1b3828 0%, #3b2316 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00e676 0%, #ff6b1a 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+  aside, header, .no-print {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  section, .black-gradient-card {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+    border-color: #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}

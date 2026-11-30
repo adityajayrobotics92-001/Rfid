@@ -1,0 +1,6 @@
+{
+  "name": "RFID Smart Attendance System — Technical Documentation",
+  "description": "Interactive engineering documentation portal for an ESP32-based RFID Smart Attendance System with RC522, I2C LCD, TTP223 touch mode switching, LittleFS offline buffering, embedded Web Dashboard API, and Google Sheets integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
