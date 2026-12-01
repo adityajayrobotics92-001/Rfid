@@ -142,10 +142,20 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({ isOpen, onCl
             </motion.div>
             <div className="text-sm font-semibold text-white">{slide.subtitle}</div>
             {(slide.id === 1 || slide.id === 12) && (
-              <div className="w-full max-w-sm rounded-lg border border-[#00E676]/35 bg-black/40 p-3 space-y-1">
-                <div className="text-[11px] font-mono text-pink-300">Created &amp; Developed By</div>
-                <div className="text-sm font-semibold text-[#34F585]">
-                  Himnesh Yadav &amp; Shourya Singh Rajput
+              <div className="w-full max-w-md rounded-xl border border-cyan-400/35 bg-black/50 p-3.5 text-left space-y-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="rounded-lg border border-cyan-400/45 bg-cyan-500/10 px-3 py-2">
+                    <div className="text-[10px] font-mono text-cyan-300">Project Developer</div>
+                    <div className="text-xs font-bold text-white tracking-wide mt-0.5">Himnesh Yadav</div>
+                  </div>
+                  <div className="rounded-lg border border-blue-400/45 bg-blue-500/10 px-3 py-2">
+                    <div className="text-[10px] font-mono text-sky-300">Project Developer</div>
+                    <div className="text-xs font-bold text-white tracking-wide mt-0.5">Shourya Singh Rajput</div>
+                  </div>
+                </div>
+                <div className="rounded-md border border-white/10 bg-black/35 px-3 py-1.5 flex items-center justify-between gap-2 text-[11px]">
+                  <span className="text-zinc-400">Technical Guide &amp; Project Contributor</span>
+                  <span className="font-medium text-zinc-200">Aditya Jain</span>
                 </div>
               </div>
             )}
@@ -181,8 +191,8 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({ isOpen, onCl
                 {slideIdx + 1} / {PRESENTATION_SLIDES.length}
               </span>
               <span className="hidden sm:inline text-zinc-600">|</span>
-              <span className="hidden sm:inline text-xs font-mono text-[#34F585]">
-                Himnesh Yadav &amp; Shourya Singh Rajput
+              <span className="hidden md:inline text-xs font-mono text-cyan-300">
+                Developers: Himnesh Yadav &amp; Shourya Singh Rajput · Guide &amp; Contributor: Aditya Jain
               </span>
             </div>
 

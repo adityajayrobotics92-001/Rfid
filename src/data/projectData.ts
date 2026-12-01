@@ -64,10 +64,10 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'faq', label: 'FAQ', group: 'Exhibition & Docs' },
   {
     id: 'creators',
-    label: 'Meet the Creators',
+    label: 'Project Team',
     group: 'Exhibition & Docs',
     subsections: [
-      { id: 'creators-team', label: 'Project Creators' },
+      { id: 'creators-team', label: 'Project Development Team' },
       { id: 'project-credits', label: 'Project Credits' },
     ],
   },
@@ -78,27 +78,39 @@ export const PROJECT_CREATORS = [
   {
     name: 'Himnesh Yadav',
     initials: 'HY',
-    role: 'Project Creator & Co-Developer',
-    focus: 'Embedded Hardware Architecture, ESP32-WROOM-32 Integration, RFID RC522 Interfacing & System Testing',
+    role: 'Project Developer',
+    focus: 'Hardware Setup, ESP32 Integration, RFID Reader Interfacing, Circuit Connections, System Development & Overall Execution',
     summary:
-      'Co-created and engineered the hardware assembly, non-strapping GPIO wiring layout, power-rail decoupling, and exhibition demonstration workflow.',
+      'Project Developer handling hardware assembly, ESP32 integration, MFRC522 RFID reader interfacing, circuit connections, end-to-end system build, and execution.',
   },
   {
     name: 'Shourya Singh Rajput',
     initials: 'SSR',
-    role: 'Project Creator & Co-Developer',
-    focus: 'Firmware Logic, Dual-Core Wi-Fi Networking, Web Dashboard Integration & Google Sheets Sync',
+    role: 'Project Developer',
+    focus: 'Firmware Logic, Attendance Workflow, Wi-Fi Integration, Web Dashboard, Google Sheets Sync, Testing & Documentation',
     summary:
-      'Co-created and developed the ESP32 attendance workflow, LittleFS offline queuing documentation, Apps Script sheet synchronization, and interactive portal.',
+      'Project Developer handling firmware logic, Check-In/Check-Out attendance workflow, Wi-Fi connectivity, web dashboard setup, Google Sheets synchronization, testing, and documentation.',
   },
 ];
 
+export const PROJECT_MENTOR = {
+  name: 'Aditya Jain',
+  initials: 'AJ',
+  role: 'Technical Guide & Project Contributor',
+  focus: 'Technical Guidance, Robotics & Embedded Systems Training, Architecture Suggestions, Troubleshooting Support & Project Review',
+  summary:
+    'Supported the student developers as Technical Guide & Project Contributor—assisting with robotics and embedded systems training, architecture suggestions, troubleshooting, and project review.',
+};
+
 export const PROJECT_CREDITS = {
   projectTitle: 'RFID Smart Attendance System',
-  creators: 'Himnesh Yadav and Shourya Singh Rajput',
+  developers: 'Himnesh Yadav & Shourya Singh Rajput',
+  developersRole: 'Project Developers',
+  guideAndContributor: 'Aditya Jain',
+  guideAndContributorRole: 'Technical Guide & Project Contributor',
   technology: 'ESP32, RFID RC522, IoT, Wi-Fi and Google Sheets Integration',
   referenceIntegrityNote:
-    'Project presentation website created and presented by Himnesh Yadav & Shourya Singh Rajput. Technical schematics, firmware code listings, and architecture specifications faithfully reference the attached 20-page Engineering Report PDF and Master Hardware Circuit Diagram without altering original reference document authorship.',
+    'Project presentation website developed for the RFID Smart Attendance System built by Project Developers Himnesh Yadav & Shourya Singh Rajput, with technical guidance and contribution by Aditya Jain. Technical schematics, firmware code listings, and architecture specifications faithfully reference the attached 20-page Engineering Report PDF and Master Hardware Circuit Diagram without altering original reference document authorship or ownership.',
 };
 
 export const PROJECT_OVERVIEW = {
@@ -1626,7 +1638,7 @@ export const FAQ_ITEMS: FaqItem[] = [
 ];
 
 export const PRESENTATION_SLIDES: PresentationSlide[] = [
-  { id: 1, title: 'RFID Smart Attendance System', subtitle: 'Created & Developed By: Himnesh Yadav & Shourya Singh Rajput', bulletPoints: ['ESP32 Dual-Core (240 MHz) IoT Attendance Automation with Web Dashboard & Google Sheets Integration', 'Sub-120ms contactless 13.56 MHz MFRC522 identification with TTP223 Check-In / Check-Out switching', 'Zero-cost serverless Google Sheets backend + LittleFS non-volatile offline vault'], diagramType: 'overview', speakerNotes: 'Welcome judges! Presented by Himnesh Yadav and Shourya Singh Rajput. This system replaces slow manual roll calls with a standalone ESP32 IoT terminal synced directly to Google Sheets.' },
+  { id: 1, title: 'RFID Smart Attendance System', subtitle: 'Developers: Himnesh Yadav & Shourya Singh Rajput · Guide & Contributor: Aditya Jain', bulletPoints: ['Project Developers: Himnesh Yadav & Shourya Singh Rajput · Technical Guide & Contributor: Aditya Jain', 'ESP32 Dual-Core (240 MHz) IoT Attendance Automation with Web Dashboard & Google Sheets Integration', 'Sub-120ms contactless 13.56 MHz MFRC522 identification with TTP223 Check-In / Check-Out switching'], diagramType: 'overview', speakerNotes: 'Welcome judges! This RFID Smart Attendance System was developed by student developers Himnesh Yadav and Shourya Singh Rajput, with technical guidance and contribution from Aditya Jain.' },
   { id: 2, title: 'System Block Architecture', subtitle: 'Dual-Core Workload Partitioning (Report Page 1 & 15)', bulletPoints: ['Core 1 (Real-Time): MFRC522 SPI polling, TTP223 touch, I2C LCD, LEDs & Buzzer', 'Core 0 (Network): Wi-Fi STA/AP, Async Web Server, LittleFS Queue & HTTPS Client', 'Prevents 380–850 ms network handshakes from delaying card scans'], diagramType: 'overview', speakerNotes: 'By splitting real-time I/O onto Core 1 and TLS networking onto Core 0, local feedback stays under 120 milliseconds.' },
   { id: 3, title: 'Master Hardware & Circuit Diagram', subtitle: 'Verified Non-Strapping GPIO Allocation (Report Pages 3–5)', bulletPoints: ['RC522 VSPI: SS=G5, SCK=G18, MISO=G19, MOSI=G23, RST=G27 (Strictly 3.3V)', '16x2 I2C LCD (0x27): SDA=G21, SCL=G22 (5V VIN, 3.3V pull-ups)', 'TTP223 Touch: G4 · Green LED: G32 · Red LED: G33 (220R) · Buzzer: G25'], diagramType: 'circuit', speakerNotes: 'All 11 GPIOs avoid ESP32 boot-strapping pins (0, 2, 12, 15) for 100% crash-free startups.' },
   { id: 4, title: 'Mixed-Signal & Mechanical Engineering', subtitle: 'Signal Integrity & 3D-Printed Enclosure (Report Pages 3, 7–9)', bulletPoints: ['15 mm metallic keep-out zone around RC522 coil + 1.20 mm thinned PETG tap pocket', 'SPI traces < 80 mm · Electrolytic decoupling across power rail against 380 mA TX spikes', 'Internal 0.8 mm acoustic labyrinth waveguide amplifies buzzer to 85 dBA'], diagramType: 'hardware', speakerNotes: 'Even the mechanical housing is RF-optimized: thinned to 1.2 mm over the coil while keeping dust out.' },
@@ -1637,5 +1649,5 @@ export const PRESENTATION_SLIDES: PresentationSlide[] = [
   { id: 9, title: 'Embedded Web Dashboard & REST API', subtitle: 'In-Flash Gzipped UI (<24 KB) & 5 Endpoints (Pages 10–11)', bulletPoints: ['GET /api/status & GET /api/logs (2-second polling over 50-entry SRAM ring buffer)', 'POST /api/enroll, POST /api/clear & POST /api/config (HTTP Basic Auth + SHA-256)', 'Serves gzipped HTML/CSS/JS in under 120 ms directly from ESP32 flash'], diagramType: 'api', speakerNotes: 'Administrators can enroll new cards and monitor live logs on any browser without external servers.' },
   { id: 10, title: 'Google Sheets Serverless Backend (Code.gs)', subtitle: 'Dual-Sheet Schema & LockService Concurrency (Pages 12–14)', bulletPoints: ['Workbook tabs: Attendance_Logs (9 columns) + Student_List (Card_UID primary key)', 'LockService.getScriptLock().waitLock(10000) prevents concurrent multi-terminal race conditions', 'Server-side Asia/Kolkata timestamps eliminate hardware RTC clock drift'], diagramType: 'sheets', speakerNotes: 'LockService ensures multiple classroom terminals can post simultaneously without overwriting rows.' },
   { id: 11, title: 'Zero-Loss Offline Flash Vault (LittleFS)', subtitle: 'Wear-Leveled NDJSON Store-and-Forward', bulletPoints: ['Append-only writes to /offline_queue.json protect 100k-cycle NOR flash endurance', 'Triggers automatically on Wi-Fi drop, 429 quota limit, or 500 server error', 'Brownout-protected atomic renaming (/queue.tmp) prevents filesystem corruption'], diagramType: 'offline', speakerNotes: 'If campus Wi-Fi goes down, records save to LittleFS in 14 ms and sync automatically on reconnect.' },
-  { id: 12, title: 'Verification, Roadmap & Project Credits', subtitle: 'Presented by Himnesh Yadav & Shourya Singh Rajput', bulletPoints: ['Project Creators: Himnesh Yadav & Shourya Singh Rajput (ESP32, RFID RC522, IoT, Wi-Fi & Google Sheets)', 'Audit: Documented diagram vs report differences & 11 bench verification checks transparently', 'Roadmap: Biometric fingerprint 2FA, LTE-M/NB-IoT, Smartphone NFC (HCE) & Encrypted OTA'], diagramType: 'future', speakerNotes: 'Thank you for reviewing our RFID Smart Attendance System project! Questions from the judging panel are warmly welcomed by Himnesh Yadav and Shourya Singh Rajput.' },
+  { id: 12, title: 'Verification, Roadmap & Project Credits', subtitle: 'Developers: Himnesh Yadav & Shourya Singh Rajput · Guide & Contributor: Aditya Jain', bulletPoints: ['Project Developers: Himnesh Yadav & Shourya Singh Rajput | Guide & Contributor: Aditya Jain', 'Audit: Documented diagram vs report differences & 11 bench verification checks transparently', 'Roadmap: Biometric fingerprint 2FA, LTE-M/NB-IoT, Smartphone NFC (HCE) & Encrypted OTA'], diagramType: 'future', speakerNotes: 'Thank you for reviewing the RFID Smart Attendance System developed by Himnesh Yadav and Shourya Singh Rajput, with technical guidance and contribution from Aditya Jain.' },
 ];

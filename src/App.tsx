@@ -23,12 +23,14 @@ import {
   ArrowUp,
   Users,
   Award,
+  GraduationCap,
 } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion, useMotionValueEvent, useScroll, useSpring } from 'motion/react';
 import {
   NAV_ITEMS,
   SOURCE_DOCUMENTATION_NOTICE,
   PROJECT_CREATORS,
+  PROJECT_MENTOR,
   PROJECT_CREDITS,
   PROJECT_OVERVIEW,
   HARDWARE_COMPONENTS,
@@ -218,17 +220,36 @@ export default function App() {
     PROJECT_CREATORS.forEach((creator) => {
       if (
         creator.name.toLowerCase().includes(q) ||
+        creator.role.toLowerCase().includes(q) ||
         creator.focus.toLowerCase().includes(q) ||
         'creators'.includes(q) ||
+        'team'.includes(q) ||
         'credits'.includes(q)
       ) {
         results.push({
           title: `${creator.name} — ${creator.role}`,
-          category: 'Creators & Credits',
+          category: 'Project Team',
           targetId: 'creators',
         });
       }
     });
+
+    if (
+      PROJECT_MENTOR.name.toLowerCase().includes(q) ||
+      PROJECT_MENTOR.role.toLowerCase().includes(q) ||
+      'guide'.includes(q) ||
+      'contributor'.includes(q) ||
+      'mentor'.includes(q) ||
+      'trainer'.includes(q) ||
+      'team'.includes(q) ||
+      'credits'.includes(q)
+    ) {
+      results.push({
+        title: `${PROJECT_MENTOR.name} — ${PROJECT_MENTOR.role}`,
+        category: 'Guide & Contributor',
+        targetId: 'project-mentor',
+      });
+    }
 
     return results.slice(0, 12);
   }, [searchQuery]);
@@ -330,9 +351,9 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => scrollToSection('creators')}
-                className="hover:text-pink-300 transition-colors whitespace-nowrap shrink-0"
+                className="hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0"
               >
-                Creators
+                Project Team
               </button>
             </nav>
 
@@ -515,7 +536,9 @@ export default function App() {
                     className="xl:col-span-6 space-y-6"
                   >
                     <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
-                      <span className="text-[#34F585] font-medium">Himnesh Yadav &amp; Shourya Singh Rajput</span>
+                      <span className="text-cyan-300 font-medium">
+                        Developed by Himnesh Yadav &amp; Shourya Singh Rajput
+                      </span>
                       <span aria-hidden="true">·</span>
                       <span>ESP32 Dual-Core 240 MHz</span>
                       <span aria-hidden="true">·</span>
@@ -533,24 +556,43 @@ export default function App() {
                       </p>
                     </div>
 
-                    {/* Prominent Hero Creator Credits */}
-                    <div className="rounded-xl border border-white/14 glass-surface glass-sheen p-4 space-y-2.5 max-w-2xl">
-                      <div className="text-[11px] font-mono uppercase tracking-wider text-pink-300">
-                        Created &amp; Developed By
-                      </div>
+                    {/* Balanced Hero Project Team Attribution (Both Student Developers + Compact Guide & Contributor Line) */}
+                    <div className="rounded-xl border border-cyan-400/25 glass-surface glass-sheen p-4 space-y-2.5 max-w-2xl">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <div className="rounded-lg border border-[#00E676]/35 bg-black/35 px-3.5 py-2.5 flex items-center gap-2.5">
-                          <span className="h-7 w-7 rounded-md bg-[#00E676]/15 border border-[#00E676]/50 flex items-center justify-center font-mono text-[11px] font-bold text-[#34F585] shrink-0">
+                        <div className="rounded-lg border border-cyan-400/45 bg-gradient-to-r from-cyan-500/12 via-blue-600/8 to-slate-900/60 px-3.5 py-2.5 flex items-center gap-3">
+                          <span className="h-8 w-8 rounded-lg bg-cyan-400/15 border border-cyan-400/55 flex items-center justify-center font-mono text-xs font-bold text-cyan-300 shrink-0">
                             HY
                           </span>
-                          <span className="text-sm font-semibold text-white">Himnesh Yadav</span>
+                          <div className="min-w-0">
+                            <div className="text-[10px] font-mono uppercase tracking-wider text-cyan-300 truncate">
+                              Project Developer
+                            </div>
+                            <div className="text-sm font-bold text-white truncate">
+                              Himnesh Yadav
+                            </div>
+                          </div>
                         </div>
-                        <div className="rounded-lg border border-orange-500/35 bg-black/35 px-3.5 py-2.5 flex items-center gap-2.5">
-                          <span className="h-7 w-7 rounded-md bg-orange-500/15 border border-orange-500/50 flex items-center justify-center font-mono text-[11px] font-bold text-orange-300 shrink-0">
+
+                        <div className="rounded-lg border border-blue-400/45 bg-gradient-to-r from-blue-600/12 via-cyan-500/8 to-slate-900/60 px-3.5 py-2.5 flex items-center gap-3">
+                          <span className="h-8 w-8 rounded-lg bg-blue-500/15 border border-blue-400/55 flex items-center justify-center font-mono text-xs font-bold text-sky-300 shrink-0">
                             SSR
                           </span>
-                          <span className="text-sm font-semibold text-white">Shourya Singh Rajput</span>
+                          <div className="min-w-0">
+                            <div className="text-[10px] font-mono uppercase tracking-wider text-sky-300 truncate">
+                              Project Developer
+                            </div>
+                            <div className="text-sm font-bold text-white truncate">
+                              Shourya Singh Rajput
+                            </div>
+                          </div>
                         </div>
+                      </div>
+
+                      <div className="rounded-md border border-white/10 bg-black/35 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <span className="text-zinc-400">
+                          Technical Guide &amp; Project Contributor:
+                        </span>
+                        <span className="font-medium text-zinc-200">Aditya Jain</span>
                       </div>
                     </div>
 
@@ -816,14 +858,17 @@ export default function App() {
             <motion.section id="overview" {...sectionReveal} className="scroll-mt-24 space-y-8 border-t border-zinc-800 pt-12">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <div className="text-xs font-mono text-orange-400 mb-1">01. Project Foundations &amp; Creators (Report Pages 1–2, 20)</div>
+                  <div className="text-xs font-mono text-cyan-400 mb-1">01. Project Foundations &amp; Development Team (Report Pages 1–2, 20)</div>
                   <h2 className="text-2xl sm:text-3xl font-bold text-white">Project Overview</h2>
                 </div>
-                <div className="rounded-lg border border-white/12 glass-surface px-3.5 py-2 text-xs">
-                  <span className="text-zinc-400">Created &amp; Developed By: </span>
-                  <span className="font-semibold text-[#34F585]">Himnesh Yadav</span>
-                  <span className="text-zinc-500"> &amp; </span>
-                  <span className="font-semibold text-orange-300">Shourya Singh Rajput</span>
+                <div className="rounded-lg border border-cyan-400/25 glass-surface px-3.5 py-2 text-xs flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="text-zinc-400">Developers:</span>
+                  <span className="font-semibold text-cyan-300">Himnesh Yadav</span>
+                  <span className="text-zinc-500">&amp;</span>
+                  <span className="font-semibold text-sky-300">Shourya Singh Rajput</span>
+                  <span className="text-zinc-600">·</span>
+                  <span className="text-zinc-400">Guide &amp; Contributor:</span>
+                  <span className="font-medium text-zinc-300">Aditya Jain</span>
                 </div>
               </div>
 
@@ -1863,82 +1908,115 @@ export default function App() {
             </motion.section>
 
             {/* =========================================================
-                17. MEET THE CREATORS & PROJECT CREDITS
+                17. PROJECT DEVELOPMENT TEAM & CREDITS
                ========================================================= */}
             <motion.section id="creators" {...sectionReveal} className="scroll-mt-24 space-y-8 border-t border-zinc-800 pt-12">
               <div>
-                <div className="text-xs font-mono text-pink-400 mb-1">17. Student Project Team &amp; Attribution</div>
+                <div className="text-xs font-mono text-cyan-400 mb-1">17. Student Developers &amp; Guidance</div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-white flex items-center gap-2.5">
-                  <Users className="h-6 w-6 text-[#00E676]" />
-                  Meet the Creators
+                  <Users className="h-6 w-6 text-cyan-400" />
+                  Project Development Team
                 </h2>
                 <p className="text-sm text-zinc-400 mt-1">
-                  Built and presented by the student creators and developers behind the RFID Smart Attendance System.
+                  Meet the two student developers who built the RFID Smart Attendance System, along with technical guidance and project contribution support.
                 </p>
               </div>
 
-              <div id="creators-team" className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {PROJECT_CREATORS.map((creator, idx) => {
-                  const isFirst = idx === 0;
-                  const accentBorder = isFirst
-                    ? 'border-[#00E676]/35 hover:border-[#00E676]/75'
-                    : 'border-orange-500/35 hover:border-orange-400/75';
-                  const badgeTone = isFirst
-                    ? 'border-[#00E676]/60 bg-[#00E676]/15 text-[#34F585]'
-                    : 'border-orange-400/60 bg-orange-500/15 text-orange-300';
-                  const focusTone = isFirst ? 'text-[#34F585]' : 'text-orange-300';
+              {/* Equal Student Developers Cards + Smaller Guide & Contributor Row */}
+              <div id="creators-team" className="space-y-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {PROJECT_CREATORS.map((creator, idx) => {
+                    const isFirst = idx === 0;
+                    const borderTone = isFirst
+                      ? 'border-cyan-400/45 hover:border-cyan-300/80'
+                      : 'border-blue-400/45 hover:border-sky-300/80';
+                    const avatarTone = isFirst
+                      ? 'border-cyan-300/60 bg-cyan-400/15 text-cyan-300'
+                      : 'border-sky-300/60 bg-blue-500/15 text-sky-300';
+                    const roleTone = isFirst ? 'text-cyan-300' : 'text-sky-300';
 
-                  return (
-                    <motion.div
-                      key={creator.name}
-                      initial={{ opacity: 0, y: 18, scale: 0.97 }}
-                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                      viewport={{ once: true, amount: 0.05 }}
-                      transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] as const }}
-                      whileHover={{ y: -6, scale: 1.015 }}
-                      className={`rounded-2xl border ${accentBorder} glass-surface glass-sheen p-6 space-y-4 transition-colors`}
-                    >
-                      <div className="flex items-center gap-4">
-                        <div
-                          className={`h-14 w-14 rounded-xl border flex items-center justify-center font-display text-lg font-bold shrink-0 ${badgeTone}`}
-                        >
-                          {creator.initials}
+                    return (
+                      <motion.div
+                        key={creator.name}
+                        initial={{ opacity: 0, y: 18, scale: 0.98 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                        viewport={{ once: true, amount: 0.05 }}
+                        transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] as const }}
+                        whileHover={{ y: -4, scale: 1.01 }}
+                        className={`rounded-2xl border ${borderTone} bg-gradient-to-br from-cyan-500/8 via-blue-600/6 to-slate-950/80 glass-surface glass-sheen p-6 space-y-4 transition-colors`}
+                      >
+                        <div className="flex items-center gap-3.5">
+                          <div
+                            className={`h-12 w-12 rounded-xl border flex items-center justify-center font-display text-base font-bold shrink-0 ${avatarTone}`}
+                          >
+                            {creator.initials}
+                          </div>
+                          <div>
+                            <div className={`text-[11px] font-mono uppercase tracking-wider ${roleTone}`}>
+                              {creator.role}
+                            </div>
+                            <h3 className="text-xl font-bold text-white mt-0.5">{creator.name}</h3>
+                          </div>
                         </div>
-                        <div>
-                          <div className="text-[11px] font-mono text-pink-300">{creator.role}</div>
-                          <h3 className="text-xl font-bold text-white mt-0.5">{creator.name}</h3>
+
+                        <div className="rounded-lg border border-white/10 bg-black/40 px-3.5 py-2.5">
+                          <div className="text-[11px] font-mono text-zinc-400 mb-0.5">Key Responsibilities</div>
+                          <div className={`text-xs font-medium leading-relaxed ${roleTone}`}>{creator.focus}</div>
                         </div>
-                      </div>
 
-                      <div className="rounded-lg border border-white/10 bg-black/35 px-3.5 py-2.5">
-                        <div className="text-[11px] font-mono text-zinc-400 mb-0.5">Engineering Focus</div>
-                        <div className={`text-xs font-medium leading-relaxed ${focusTone}`}>{creator.focus}</div>
-                      </div>
+                        <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">{creator.summary}</p>
+                      </motion.div>
+                    );
+                  })}
+                </div>
 
-                      <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">{creator.summary}</p>
-                    </motion.div>
-                  );
-                })}
+                {/* Compact & Subtle Technical Guide & Project Contributor Card */}
+                <motion.div
+                  id="project-mentor"
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.4, delay: 0.12, ease: [0.16, 1, 0.3, 1] as const }}
+                  className="rounded-xl border border-white/12 bg-black/40 glass-surface px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                >
+                  <div className="flex items-start sm:items-center gap-3">
+                    <div className="h-9 w-9 rounded-lg border border-cyan-500/35 bg-cyan-500/10 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                      <GraduationCap className="h-4 w-4 text-cyan-300" />
+                    </div>
+                    <div className="space-y-0.5">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <span className="text-sm font-semibold text-white">{PROJECT_MENTOR.name}</span>
+                        <span className="text-zinc-600">·</span>
+                        <span className="text-[11px] font-mono text-cyan-300/90">{PROJECT_MENTOR.role}</span>
+                      </div>
+                      <p className="text-xs text-zinc-400 leading-relaxed">{PROJECT_MENTOR.summary}</p>
+                    </div>
+                  </div>
+                </motion.div>
               </div>
 
               {/* Dedicated Project Credits Section */}
-              <div id="project-credits" className="rounded-2xl border border-white/14 glass-surface glass-sheen p-6 space-y-5">
+              <div id="project-credits" className="rounded-2xl border border-cyan-400/20 glass-surface glass-sheen p-6 space-y-5">
                 <div className="flex items-center gap-2.5 border-b border-white/10 pb-3.5">
-                  <Award className="h-5 w-5 text-orange-400 shrink-0" />
+                  <Award className="h-5 w-5 text-cyan-400 shrink-0" />
                   <h3 className="text-lg font-bold text-white">Project Credits</h3>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="rounded-xl border border-[#00E676]/25 bg-black/35 p-4 space-y-1">
-                    <div className="text-[11px] font-mono text-[#34F585]">Project Creators</div>
-                    <div className="text-sm font-semibold text-white">{PROJECT_CREDITS.creators}</div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="rounded-xl border border-cyan-400/35 bg-black/40 p-4 space-y-1">
+                    <div className="text-[11px] font-mono text-cyan-300">{PROJECT_CREDITS.developersRole}</div>
+                    <div className="text-sm font-bold text-white">{PROJECT_CREDITS.developers}</div>
                   </div>
-                  <div className="rounded-xl border border-pink-500/25 bg-black/35 p-4 space-y-1">
-                    <div className="text-[11px] font-mono text-pink-300">Project Title</div>
+                  <div className="rounded-xl border border-white/12 bg-black/30 p-4 space-y-1">
+                    <div className="text-[11px] font-mono text-zinc-400">{PROJECT_CREDITS.guideAndContributorRole}</div>
+                    <div className="text-sm font-medium text-zinc-200">{PROJECT_CREDITS.guideAndContributor}</div>
+                  </div>
+                  <div className="rounded-xl border border-white/12 bg-black/35 p-4 space-y-1">
+                    <div className="text-[11px] font-mono text-zinc-400">Project Title</div>
                     <div className="text-sm font-semibold text-white">{PROJECT_CREDITS.projectTitle}</div>
                   </div>
-                  <div className="rounded-xl border border-orange-500/25 bg-black/35 p-4 space-y-1">
-                    <div className="text-[11px] font-mono text-orange-300">Technology</div>
+                  <div className="rounded-xl border border-white/12 bg-black/35 p-4 space-y-1">
+                    <div className="text-[11px] font-mono text-zinc-400">Technology Stack</div>
                     <div className="text-sm font-semibold text-white">{PROJECT_CREDITS.technology}</div>
                   </div>
                 </div>
@@ -1964,12 +2042,19 @@ export default function App() {
             </motion.section>
 
             <footer className="border-t border-zinc-800 pt-8 pb-12 flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-400">
-              <div className="space-y-1">
-                <div className="text-zinc-200 font-medium">
-                  Developed with dedication by{' '}
-                  <span className="text-[#34F585] font-semibold">Himnesh Yadav</span>
-                  {' & '}
-                  <span className="text-orange-300 font-semibold">Shourya Singh Rajput</span>
+              <div className="space-y-1.5">
+                <div className="text-zinc-200 font-medium flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span>
+                    Project Developers:{' '}
+                    <span className="text-cyan-300 font-semibold">Himnesh Yadav</span>
+                    {' & '}
+                    <span className="text-sky-300 font-semibold">Shourya Singh Rajput</span>
+                  </span>
+                  <span className="text-zinc-600">·</span>
+                  <span className="text-zinc-400">
+                    Technical Guide &amp; Contributor:{' '}
+                    <span className="text-zinc-300 font-medium">Aditya Jain</span>
+                  </span>
                 </div>
                 <div className="text-[11px] text-zinc-500">
                   RFID Smart Attendance System · Backed by the attached 20-Page Engineering Report (Hardware v1.0) &amp; Master Schematic

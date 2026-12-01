@@ -1,6 +1,6 @@
 {
   "name": "RFID Smart Attendance System — Technical Documentation",
-  "description": "RFID Smart Attendance System interactive technical documentation created by Himnesh Yadav and Shourya Singh Rajput, featuring ESP32, RFID RC522, IoT, Wi-Fi Web Dashboard, LittleFS offline buffering, and Google Sheets integration.",
+  "description": "RFID Smart Attendance System technical documentation for the ESP32 project developed by Himnesh Yadav and Shourya Singh Rajput (Project Developers), with technical guidance and contribution by Aditya Jain (Technical Guide & Project Contributor).",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
