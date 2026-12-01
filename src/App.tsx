@@ -21,11 +21,15 @@ import {
   Database,
   FileText,
   ArrowUp,
+  Users,
+  Award,
 } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion, useMotionValueEvent, useScroll, useSpring } from 'motion/react';
 import {
   NAV_ITEMS,
   SOURCE_DOCUMENTATION_NOTICE,
+  PROJECT_CREATORS,
+  PROJECT_CREDITS,
   PROJECT_OVERVIEW,
   HARDWARE_COMPONENTS,
   SOFTWARE_TECH_STACK,
@@ -211,6 +215,21 @@ export default function App() {
       }
     });
 
+    PROJECT_CREATORS.forEach((creator) => {
+      if (
+        creator.name.toLowerCase().includes(q) ||
+        creator.focus.toLowerCase().includes(q) ||
+        'creators'.includes(q) ||
+        'credits'.includes(q)
+      ) {
+        results.push({
+          title: `${creator.name} — ${creator.role}`,
+          category: 'Creators & Credits',
+          targetId: 'creators',
+        });
+      }
+    });
+
     return results.slice(0, 12);
   }, [searchQuery]);
 
@@ -272,7 +291,7 @@ export default function App() {
               </a>
             </div>
 
-            <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-300">
+            <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-zinc-300">
               <button
                 type="button"
                 onClick={() => scrollToSection('overview')}
@@ -307,6 +326,13 @@ export default function App() {
                 className="hover:text-orange-400 transition-colors whitespace-nowrap shrink-0"
               >
                 Testing &amp; FAQ
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('creators')}
+                className="hover:text-pink-300 transition-colors whitespace-nowrap shrink-0"
+              >
+                Creators
               </button>
             </nav>
 
@@ -489,7 +515,7 @@ export default function App() {
                     className="xl:col-span-6 space-y-6"
                   >
                     <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
-                      <span className="text-[#34F585]">SKR Electronics Lab</span>
+                      <span className="text-[#34F585] font-medium">Himnesh Yadav &amp; Shourya Singh Rajput</span>
                       <span aria-hidden="true">·</span>
                       <span>ESP32 Dual-Core 240 MHz</span>
                       <span aria-hidden="true">·</span>
@@ -507,8 +533,29 @@ export default function App() {
                       </p>
                     </div>
 
+                    {/* Prominent Hero Creator Credits */}
+                    <div className="rounded-xl border border-white/14 glass-surface glass-sheen p-4 space-y-2.5 max-w-2xl">
+                      <div className="text-[11px] font-mono uppercase tracking-wider text-pink-300">
+                        Created &amp; Developed By
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div className="rounded-lg border border-[#00E676]/35 bg-black/35 px-3.5 py-2.5 flex items-center gap-2.5">
+                          <span className="h-7 w-7 rounded-md bg-[#00E676]/15 border border-[#00E676]/50 flex items-center justify-center font-mono text-[11px] font-bold text-[#34F585] shrink-0">
+                            HY
+                          </span>
+                          <span className="text-sm font-semibold text-white">Himnesh Yadav</span>
+                        </div>
+                        <div className="rounded-lg border border-orange-500/35 bg-black/35 px-3.5 py-2.5 flex items-center gap-2.5">
+                          <span className="h-7 w-7 rounded-md bg-orange-500/15 border border-orange-500/50 flex items-center justify-center font-mono text-[11px] font-bold text-orange-300 shrink-0">
+                            SSR
+                          </span>
+                          <span className="text-sm font-semibold text-white">Shourya Singh Rajput</span>
+                        </div>
+                      </div>
+                    </div>
+
                     <p className="text-sm text-zinc-300 leading-relaxed max-w-2xl">
-                      Complete technical documentation portal backed directly by the 20-page Engineering Report (Hardware v1.0 Production Release) and Master Electrical Wiring Schematic. Designed for robotics exhibition visitors, educators, and technical judges.
+                      Complete interactive technical documentation backed by the attached 20-page Engineering Report (Hardware v1.0) and Master Electrical Wiring Schematic. Designed for robotics exhibition visitors, educators, and technical judges.
                     </p>
 
                     {/* Animated IoT Signal Link Strip */}
@@ -767,9 +814,17 @@ export default function App() {
                 2. PROJECT OVERVIEW
                ========================================================= */}
             <motion.section id="overview" {...sectionReveal} className="scroll-mt-24 space-y-8 border-t border-zinc-800 pt-12">
-              <div>
-                <div className="text-xs font-mono text-orange-400 mb-1">01. Project Foundations (Report Pages 1–2, 20)</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-white">Project Overview</h2>
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <div className="text-xs font-mono text-orange-400 mb-1">01. Project Foundations &amp; Creators (Report Pages 1–2, 20)</div>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-white">Project Overview</h2>
+                </div>
+                <div className="rounded-lg border border-white/12 glass-surface px-3.5 py-2 text-xs">
+                  <span className="text-zinc-400">Created &amp; Developed By: </span>
+                  <span className="font-semibold text-[#34F585]">Himnesh Yadav</span>
+                  <span className="text-zinc-500"> &amp; </span>
+                  <span className="font-semibold text-orange-300">Shourya Singh Rajput</span>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -1808,11 +1863,98 @@ export default function App() {
             </motion.section>
 
             {/* =========================================================
-                17. DOCUMENTATION & DOWNLOADS / PRINT HUB
+                17. MEET THE CREATORS & PROJECT CREDITS
+               ========================================================= */}
+            <motion.section id="creators" {...sectionReveal} className="scroll-mt-24 space-y-8 border-t border-zinc-800 pt-12">
+              <div>
+                <div className="text-xs font-mono text-pink-400 mb-1">17. Student Project Team &amp; Attribution</div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-white flex items-center gap-2.5">
+                  <Users className="h-6 w-6 text-[#00E676]" />
+                  Meet the Creators
+                </h2>
+                <p className="text-sm text-zinc-400 mt-1">
+                  Built and presented by the student creators and developers behind the RFID Smart Attendance System.
+                </p>
+              </div>
+
+              <div id="creators-team" className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {PROJECT_CREATORS.map((creator, idx) => {
+                  const isFirst = idx === 0;
+                  const accentBorder = isFirst
+                    ? 'border-[#00E676]/35 hover:border-[#00E676]/75'
+                    : 'border-orange-500/35 hover:border-orange-400/75';
+                  const badgeTone = isFirst
+                    ? 'border-[#00E676]/60 bg-[#00E676]/15 text-[#34F585]'
+                    : 'border-orange-400/60 bg-orange-500/15 text-orange-300';
+                  const focusTone = isFirst ? 'text-[#34F585]' : 'text-orange-300';
+
+                  return (
+                    <motion.div
+                      key={creator.name}
+                      initial={{ opacity: 0, y: 18, scale: 0.97 }}
+                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                      viewport={{ once: true, amount: 0.05 }}
+                      transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] as const }}
+                      whileHover={{ y: -6, scale: 1.015 }}
+                      className={`rounded-2xl border ${accentBorder} glass-surface glass-sheen p-6 space-y-4 transition-colors`}
+                    >
+                      <div className="flex items-center gap-4">
+                        <div
+                          className={`h-14 w-14 rounded-xl border flex items-center justify-center font-display text-lg font-bold shrink-0 ${badgeTone}`}
+                        >
+                          {creator.initials}
+                        </div>
+                        <div>
+                          <div className="text-[11px] font-mono text-pink-300">{creator.role}</div>
+                          <h3 className="text-xl font-bold text-white mt-0.5">{creator.name}</h3>
+                        </div>
+                      </div>
+
+                      <div className="rounded-lg border border-white/10 bg-black/35 px-3.5 py-2.5">
+                        <div className="text-[11px] font-mono text-zinc-400 mb-0.5">Engineering Focus</div>
+                        <div className={`text-xs font-medium leading-relaxed ${focusTone}`}>{creator.focus}</div>
+                      </div>
+
+                      <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">{creator.summary}</p>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* Dedicated Project Credits Section */}
+              <div id="project-credits" className="rounded-2xl border border-white/14 glass-surface glass-sheen p-6 space-y-5">
+                <div className="flex items-center gap-2.5 border-b border-white/10 pb-3.5">
+                  <Award className="h-5 w-5 text-orange-400 shrink-0" />
+                  <h3 className="text-lg font-bold text-white">Project Credits</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="rounded-xl border border-[#00E676]/25 bg-black/35 p-4 space-y-1">
+                    <div className="text-[11px] font-mono text-[#34F585]">Project Creators</div>
+                    <div className="text-sm font-semibold text-white">{PROJECT_CREDITS.creators}</div>
+                  </div>
+                  <div className="rounded-xl border border-pink-500/25 bg-black/35 p-4 space-y-1">
+                    <div className="text-[11px] font-mono text-pink-300">Project Title</div>
+                    <div className="text-sm font-semibold text-white">{PROJECT_CREDITS.projectTitle}</div>
+                  </div>
+                  <div className="rounded-xl border border-orange-500/25 bg-black/35 p-4 space-y-1">
+                    <div className="text-[11px] font-mono text-orange-300">Technology</div>
+                    <div className="text-sm font-semibold text-white">{PROJECT_CREDITS.technology}</div>
+                  </div>
+                </div>
+
+                <p className="text-xs text-zinc-400 leading-relaxed border-t border-white/10 pt-3">
+                  {PROJECT_CREDITS.referenceIntegrityNote}
+                </p>
+              </div>
+            </motion.section>
+
+            {/* =========================================================
+                18. DOCUMENTATION & DOWNLOADS / PRINT HUB
                ========================================================= */}
             <motion.section id="documentation" {...sectionReveal} className="scroll-mt-24 space-y-8 border-t border-zinc-800 pt-12">
               <div>
-                <div className="text-xs font-mono text-orange-400 mb-1">17. Attached Engineering Report &amp; Print Export</div>
+                <div className="text-xs font-mono text-orange-400 mb-1">18. Attached Engineering Report &amp; Print Export</div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-white flex items-center gap-2.5">
                   <BookOpen className="h-6 w-6 text-[#00E676]" />
                   Documentation &amp; Downloads
@@ -1822,8 +1964,16 @@ export default function App() {
             </motion.section>
 
             <footer className="border-t border-zinc-800 pt-8 pb-12 flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-400">
-              <div>
-                RFID Smart Attendance System · Backed by SKR Electronics Lab 20-Page Engineering Report (Hardware v1.0)
+              <div className="space-y-1">
+                <div className="text-zinc-200 font-medium">
+                  Developed with dedication by{' '}
+                  <span className="text-[#34F585] font-semibold">Himnesh Yadav</span>
+                  {' & '}
+                  <span className="text-orange-300 font-semibold">Shourya Singh Rajput</span>
+                </div>
+                <div className="text-[11px] text-zinc-500">
+                  RFID Smart Attendance System · Backed by the attached 20-Page Engineering Report (Hardware v1.0) &amp; Master Schematic
+                </div>
               </div>
               <div className="flex items-center gap-4">
                 <button

@@ -133,7 +133,7 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({ isOpen, onCl
             ? Layers
             : Wifi;
         return (
-          <div className="rounded-xl border border-zinc-800 black-gradient-card p-8 flex flex-col items-center justify-center text-center space-y-3 min-h-[210px]">
+          <div className="rounded-xl border border-white/12 glass-surface p-8 flex flex-col items-center justify-center text-center space-y-4 min-h-[210px]">
             <motion.div
               animate={{ y: [0, -5, 0] }}
               transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
@@ -141,6 +141,14 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({ isOpen, onCl
               <Icon className="h-14 w-14 text-orange-400" />
             </motion.div>
             <div className="text-sm font-semibold text-white">{slide.subtitle}</div>
+            {(slide.id === 1 || slide.id === 12) && (
+              <div className="w-full max-w-sm rounded-lg border border-[#00E676]/35 bg-black/40 p-3 space-y-1">
+                <div className="text-[11px] font-mono text-pink-300">Created &amp; Developed By</div>
+                <div className="text-sm font-semibold text-[#34F585]">
+                  Himnesh Yadav &amp; Shourya Singh Rajput
+                </div>
+              </div>
+            )}
             <div className="text-xs font-mono text-zinc-400">
               Slide {slide.id} of {PRESENTATION_SLIDES.length} · Robotics Exhibition Deck
             </div>
@@ -164,13 +172,17 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({ isOpen, onCl
           aria-label="Exhibition Presentation Mode"
         >
           <div className="flex items-center justify-between gap-4 border-b border-zinc-800 px-5 sm:px-8 py-4">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Maximize2 className="h-4 w-4 text-[#00E676]" />
               <span className="font-display text-sm sm:text-base font-semibold text-white">
                 Exhibition Presentation Mode
               </span>
               <span className="font-mono text-xs text-orange-300 tabular-nums">
                 {slideIdx + 1} / {PRESENTATION_SLIDES.length}
+              </span>
+              <span className="hidden sm:inline text-zinc-600">|</span>
+              <span className="hidden sm:inline text-xs font-mono text-[#34F585]">
+                Himnesh Yadav &amp; Shourya Singh Rajput
               </span>
             </div>
 

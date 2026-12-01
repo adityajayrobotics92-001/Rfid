@@ -16,6 +16,7 @@ export type NavSectionId =
   | 'applications'
   | 'future-scope'
   | 'faq'
+  | 'creators'
   | 'documentation';
 
 export interface NavItem {

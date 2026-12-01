@@ -60,7 +60,7 @@ export const DocumentationHub: React.FC = () => {
                 Official Project Engineering Report (20 Pages) &amp; Circuit Diagram
               </h3>
               <p className="text-xs sm:text-sm text-zinc-400 mt-0.5">
-                Access the attached SKR Electronics Lab Engineering Report PDF and Master Electrical Wiring Schematic directly.
+                Access the attached 20-page Engineering Report PDF and Master Electrical Wiring Schematic used as primary technical references.
               </p>
             </div>
           </div>
@@ -247,7 +247,7 @@ export const DocumentationHub: React.FC = () => {
             Documentation Package Index
           </div>
           <ul className="space-y-2 text-xs text-zinc-300 leading-relaxed">
-            <li>• Primary Report: 20-page SKR Electronics Lab Engineering Report (Hardware v1.0)</li>
+            <li>• Primary Technical Reference: Attached 20-page Engineering Report PDF (Hardware v1.0)</li>
             <li>• Master Schematic: Actual Circuit Diagram PNG ({GPIO_PIN_TABLE.length} verified GPIO allocations)</li>
             <li>• Verbatim Source Code: ESP32 C++ (Pages 16–19) &amp; Apps Script Code.gs (Page 14)</li>
             <li>• Discrepancy Audit: Transparent cross-check between schematic PNG, PDF text &amp; v3.0.0 binary name</li>
